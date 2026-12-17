@@ -8,7 +8,12 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
-            "client": { "mode": "dcr" }
+            "authorizationUrl": "https://mcp.apptiller.com/authorize",
+            "tokenUrl": "https://mcp.apptiller.com/oauth/token",
+            "registrationUrl": "https://mcp.apptiller.com/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
           }
         }
       }
