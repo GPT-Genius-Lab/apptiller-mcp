@@ -53,19 +53,36 @@ Example prompts:
 
 The full list, with every parameter and whether each tool reads or changes data, is in [TOOLS.md](TOOLS.md).
 
-## Changes stay yours
+## What the tools can change
 
-Most tools only read. The ones that change something are marked in their annotations (`readOnlyHint: false`, and `destructiveHint` where a value can be overwritten or removed), so your client asks you before calling them.
+Most tools only read. The ones that change something are marked in their annotations (`readOnlyHint: false`, and `destructiveHint` where a value can be overwritten, removed or made public), so your client can ask you before calling them. No tool buys anything or takes a payment. Two tools on `/public` email the address you give, so its owner can confirm: `start_sign_up` and `submit_launch`.
 
-- Changes inside Apptiller (an app's brief, its limits, tracked questions, a launch's details) stay in your Apptiller account.
-- A change to a live ad account (`apply_proposal`) is made only for a proposal you have seen and approved. Apptiller reads the value live first and writes only if it still matches; the old value is kept, so `undo_change` can put it back.
-- An app's limits (`set_app_limits`) bound every change: the largest step, the most a day's budget may grow, which levers may be used, and campaigns that must never be touched.
+- **Inside your Apptiller account:** an app's brief and limits, linked accounts, tracked questions, guides, a launch's details. Some of these replace what was there: linking accounts, replacing the question list (the old questions stop being asked, their history is kept), or making a new attribution key.
+- **In public:** `launch_product` and `edit_launch` change what the public Apptiller Launches board shows.
+- **Access:** `connect_account` only returns a link. You connect the service yourself on Apptiller's website, where you can also disconnect it.
+- **In a live ad account, once, at your word:** `apply_proposal` pauses a campaign, ad group or keyword, or moves its bid or daily budget, for one proposal you have seen. It reads the live value first and writes only if it still matches. `undo_change` puts the old value back, as long as nobody has changed it since.
+
+### Settings that act later without asking each time
+
+All three are off until you turn them on.
+
+| Setting | What it does by itself | The most it can do |
+|---|---|---|
+| Autopilot (`set_app_limits`, mode `autopilot`; paid plans) | Applies the analyst's own proposals to one app's ads | Two changes a day per app. Each change is at most the step you set: 20% unless you change it, never over 50%. A budget raise also needs the limit you set on how much one change may add to a day's budget, so a day's budgets can grow by at most twice that amount |
+| Spend cap (`spend_caps`; Apple Ads) | Pauses a live campaign | It only pauses, never starts or raises anything. It checks every 15 minutes and pauses when half a day's budget or less is left under your cap, or when the spend can't be read for an hour. Apple reports spend with a delay, so the final total can differ slightly |
+| Niche read (`set_niche_read`; not open to every account yet) | Reads public posts once a week | Stays under the monthly limit you set, from 1 to 100 US dollars |
+
+`set_app_limits` also bounds changes you approve yourself: the largest step, the most one change may add to a day's budget, which kinds of change are allowed, and campaigns that must never be touched.
+
+### Work you can let your assistant ask for
+
+In the web app you can let your assistant ask for work such as pausing an ad, publishing a page or posting. Those tools are listed only after that. Each call becomes a request that you approve or decline in the web app or on Telegram; nothing happens before you approve.
 
 ## Data and privacy
 
 - Apptiller reads the accounts you connect and stores what it reads in your Apptiller account, which only your organization's members can see.
-- Connection keys and tokens are stored encrypted. Disconnecting a service deletes its key and everything synced with it.
-- The server doesn't keep your conversations. It receives only each tool call's arguments, and records each call in your account's audit log.
+- Connection keys and tokens are stored encrypted. Disconnecting a service deletes its key and stops syncing; what was already synced stays in your account until you delete the account.
+- The server doesn't keep your conversations. It receives only each tool call's arguments, and records each call in your account's audit log. Messages you send to your Apptiller team (`room_send`) and questions you ask its history (`history_ask`) are kept in your account.
 - Apptiller doesn't serve ads or promoted content through the server.
 
 Full policy: [apptiller.com/privacy](https://apptiller.com/privacy).

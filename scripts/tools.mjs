@@ -5,14 +5,16 @@ import { writeFileSync } from 'node:fs';
 const BASE = 'https://mcp.apptiller.com';
 const GROUPS = [
   ['Account and connections', ['list_connections', 'setup_suggestions', 'connect_account', 'list_domains', 'verify_domain', 'app_ownership']],
-  ['Apps', ['apps', 'app_map_sources', 'app_store_listing', 'app_performance', 'data_coverage']],
-  ['App Store Connect', ['app_store_sales', 'app_store_funnel']],
-  ['Ads', ['meta_ad_accounts', 'meta_diagnose', 'meta_performance', 'apple_ads_accounts', 'apple_ads_performance']],
+  ['Apps', ['look_up_app', 'apps', 'app_map_sources', 'app_store_listing', 'app_performance', 'data_coverage']],
+  ['App Store', ['app_store_sales', 'app_store_funnel', 'app_store_keywords', 'app_store_charts', 'app_store_reviews', 'app_store_drafts']],
+  ['Ads', ['meta_ad_accounts', 'meta_diagnose', 'meta_performance', 'apple_ads_accounts', 'apple_ads_performance', 'apple_ads_search_terms', 'campaigns', 'mark_move', 'spend_caps']],
   ['Attribution', ['attribution_setup', 'attribution_performance']],
   ['Revenue (RevenueCat)', ['revenuecat_projects', 'revenuecat_overview', 'revenuecat_revenue', 'revenuecat_chart_options', 'revenuecat_chart']],
   ['Analyst, proposals and changes', ['briefing', 'app_brief', 'set_app_brief', 'set_app_limits', 'apply_proposal', 'undo_change', 'reject_proposal', 'dismiss_finding']],
   ['AI answers', ['ai_visibility_track', 'ai_visibility_set_questions', 'ai_visibility_tracked', 'ai_visibility_run_now', 'ai_visibility_plan', 'ai_visibility_collect', 'ai_visibility_report', 'ai_referrals_setup', 'ai_referrals']],
   ['Website guides', ['site_guides', 'set_site_guides', 'close_site_guide']],
+  ['To do and posts', ['to_do', 'organic_todo', 'niche_read', 'set_niche_read', 'account_looks', 'set_account_look']],
+  ['The Apptiller team', ['room_send', 'room_read', 'history_describe', 'history_ask', 'history_answer', 'record_read', 'playbook_find', 'cast_read', 'budget_check', 'ideas_list', 'lab_facts']],
   ['Launches', ['launch_product', 'list_launches', 'check_launch', 'edit_launch', 'launch_ai_answers']],
 ];
 
