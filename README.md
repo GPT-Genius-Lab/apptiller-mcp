@@ -74,6 +74,10 @@ All three are off until you turn them on.
 
 `set_app_limits` also bounds changes you approve yourself: the largest step, the most one change may add to a day's budget, which kinds of change are allowed, and campaigns that must never be touched.
 
+### Work for your Apptiller team
+
+`room_send` gives work to Apptiller's own agents. What they want to publish or spend on waits for your approval in the web app or on Telegram, unless you let them do that kind of work by themselves there. Pausing an ad may go ahead once you have approved the first few.
+
 ### Work you can let your assistant ask for
 
 In the web app you can let your assistant ask for work such as pausing an ad, publishing a page or posting. Those tools are listed only after that. Each call becomes a request that you approve or decline in the web app or on Telegram; nothing happens before you approve.
