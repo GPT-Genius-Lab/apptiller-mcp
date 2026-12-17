@@ -1,6 +1,6 @@
 # Tool reference
 
-Generated from the live servers by `scripts/tools.mjs`. 76 tools on `/mcp` (sign-in) and 6 on `/public` (no sign-in).
+Generated from the live servers by `scripts/tools.mjs`. 73 tools on `/mcp` (sign-in) and 6 on `/public` (no sign-in).
 
 ## Public tools (`https://mcp.apptiller.com/public`, no sign-in)
 
@@ -617,24 +617,6 @@ Use this only when the user asks. Turns an app's weekly niche read on or off, wi
   - `accounts`
   - `monthly_limit_usd`
 
-#### `account_looks` · Look of the posts
-
-Use this when the user asks how an app's posts look or about its cartoon or mascot characters. Returns each social account the app posts from with the look the owner set on it (Screens only, Mascot, Cartoon character, Realistic character), the app's characters and their state, and what pictures, clips and post videos were made in the last 30 days with their cost.
-
-- Reads only
-- Parameters:
-  - `app` (required): App name, App Store link or id, or bundle id.
-
-#### `set_account_look` · Set an account's look
-
-Use this only when the user asks. Sets the look of one social account an app posts from: screens (its real screens only), mascot, cartoon or realistic (a generated character that cuts to the real screen). One look per account, never mixed; changing it starts a new series. account_id is the one shown with the account's current look. Looks other than screens are not open to every account yet: the error says so.
-
-- Changes data; can overwrite or remove
-- Parameters:
-  - `app` (required): App name, App Store link or id, or bundle id.
-  - `account_id` (required)
-  - `look` (required)
-
 ### The Apptiller team
 
 #### `room_send` · Talk to the user's Apptiller team
@@ -703,14 +685,6 @@ Use this when the user asks what is known about a growth lever: researched facts
 - Reads only
 - Parameters:
   - `topic`
-
-#### `cast_read` · Read a product's account looks and cast
-
-Use this when the user asks how their product's social accounts look or about its cartoon or mascot characters: the look the owner set on each account, the characters, and the pictures and clips made for them. Reads only.
-
-- Reads only
-- Parameters:
-  - `product_id` (required)
 
 #### `budget_check` · Spent and left
 
